@@ -1,9 +1,6 @@
 name: Oracle capacity retry
 
 on:
-  schedule:
-    - cron: '19 * * * *'
-    - cron: '49 * * * *'
   workflow_dispatch:
     inputs:
       check_only:
