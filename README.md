@@ -4,7 +4,7 @@ Retry an OCI Resource Manager Apply when the selected compute shape is out of ho
 
 ## GitHub Actions
 
-The **Oracle capacity retry** workflow runs at minutes 17 and 47 of each hour (UTC). Each run handles one Apply, resumes an active Apply if one exists, and skips provisioning if the stack already has a successful Apply. The workflow serializes runs and waits at least 30 minutes after a capacity failure before creating another job. An HTTP 429 holds the workflow for 60 minutes before another run can proceed. For other deployment failures, check the job in the OCI Console.
+The **Oracle capacity retry** workflow is scheduled for minutes 19 and 49 of each hour (UTC). GitHub may delay or skip scheduled runs. Each run handles one Apply, resumes an active Apply if one exists, and skips provisioning if the stack already has a successful Apply. The workflow serializes runs and waits at least 30 minutes after a capacity failure before creating another job. An HTTP 429 holds the workflow for 60 minutes before another run can proceed. For other deployment failures, check the job in the OCI Console.
 
 Set `OCI_USER`, `OCI_TENANCY`, `OCI_FINGERPRINT`, `OCI_REGION`, `OCI_PRIVATE_KEY`, and `OCI_STACK_ID` as repository Actions secrets. Use the full PEM text for `OCI_PRIVATE_KEY`. Set `OCI_PRIVATE_KEY_PASSPHRASE` if the key is encrypted. The corresponding OCI user needs access to the stack and its jobs.
 
