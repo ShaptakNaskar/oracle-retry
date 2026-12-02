@@ -6,6 +6,10 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "GITHUB_REPOSITORY": "",
+    "GITHUB_BRANCH": "main"
+  },
   "secrets_store_secrets": [
     {
       "binding": "GH_DISPATCH_TOKEN",
